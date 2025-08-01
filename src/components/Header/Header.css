@@ -1,0 +1,39 @@
+button {
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    background-color: #45a049;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+nav {
+    display: flex;
+    justify-content: right; /* Centra horizontalmente todo el contenido */
+    align-items: center;     /* Centra verticalmente los elementos */
+    gap: 20px;               /* Espacio entre los items */
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 20px; /* espacio entre li */
+}
+
+nav ul li {
+    display: flex;
+    align-items: center;
+}

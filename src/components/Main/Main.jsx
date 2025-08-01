@@ -1,14 +1,19 @@
 import { useEffect } from "react";
 import { useState } from "react";
-import "./Main.css"
+import "../../styles/Home.css"
+import {db} from "../../config/firebase.js"
+import { collection, getDocs } from "firebase/firestore"
+
 
 const Main = () => {
     const [productos, setProductos] = useState([])
 
+    const productosRef = collection(db, "productos");
+
     const fetchingProductos = async () => {
-        const respuesta = await fetch("https://fakestoreapi.com/products?limit=5")
-        const resultados = await respuesta.json()
-        setProductos(resultados)
+        const snapshot = await getDocs(collection(db, "productos"));
+        const docs = snapshot.docs.map((doc) => doc.data());
+        setProductos(docs);
     }
 
     useEffect(() => {
@@ -31,7 +36,7 @@ const Main = () => {
                             <div className="product" key={producto.id}>
                                 <h2>{producto.title}</h2>
                                 <p>{producto.price}</p>
-                                <p>{producto.description}</p>
+                                <p>{producto.description}</p>   
                                 <button>Comprar</button>
                             </div>
                         )
